@@ -11,16 +11,24 @@ Kronroe redesigns the embedded graph engine for temporal knowledge evolution. Th
 - **Embedded** — no server required, runs on-device like SQLite
 - **AI-native** — built-in MCP server, vector search, and a high-level agent memory API
 
+## Availability
+
+Kronroe is **pre-launch**. The source repository is private, and Kronroe is **not distributed through public package registries**. Earlier AGPL-3.0 versions were yanked from crates.io and PyPI on 9 May 2026 as part of a relicensing transition; the core packages will not return to those registries.
+
+Distribution will be exclusively through [kronroe.dev](https://kronroe.dev), which currently serves a holding page while the new site is deployed. For access or licensing enquiries in the meantime, contact **hi@kronroe.dev**.
+
 ## Platform support
 
-| Platform | How | Status |
-|----------|-----|--------|
-| Native (macOS / Linux / Windows) | `cargo add kronroe` | ✅ |
+| Platform | Ships as | Status |
+|----------|----------|--------|
+| Native (macOS / Linux / Windows) | Rust crate, built from source | ✅ |
 | iOS / iPadOS | XCFramework + Swift Package | ✅ |
-| WebAssembly (browser) | `wasm-pack` | ✅ |
-| Python | PyO3 bindings — `pip install kronroe` | ✅ |
-| AI agents (MCP) | stdio MCP server — `cargo install kronroe-mcp` | ✅ |
-| Android | UniFFI AAR — planned | 🚧 |
+| WebAssembly (browser) | WASM module (`wasm-pack`) | ✅ |
+| Python | PyO3 extension module | ✅ |
+| AI agents (MCP) | stdio MCP server binary | ✅ |
+| Android | Kotlin wrapper over hand-written JNI (`.so` per ABI) | 🚧 |
+
+Android bindings are built and cross-compile for all four ABIs, but the exposed surface is still limited to the bi-temporal store and per-entity fact lookup — search is not yet available there.
 
 ## Why bi-temporal matters
 
@@ -33,6 +41,6 @@ Standard databases record *what you know*. Bi-temporal databases record *what yo
 
 ---
 
-[Website](https://kronroe.dev) · [GitHub](https://github.com/kronroe/kronroe) · [crates.io](https://crates.io/crates/kronroe) · [PyPI](https://pypi.org/project/kronroe/)
+[Website](https://kronroe.dev) · [hi@kronroe.dev](mailto:hi@kronroe.dev)
 
-Licensed [AGPL-3.0](https://github.com/kronroe/kronroe/blob/main/LICENSE) · [Commercial licences available](https://github.com/kronroe/kronroe/blob/main/LICENCE-COMMERCIAL.md)
+Source-available under the Kronroe Commercial Licence v1.0. Commercial and verification licences available — contact hi@kronroe.dev.
